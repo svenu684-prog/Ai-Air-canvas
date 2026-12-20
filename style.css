@@ -1,0 +1,27 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100vw;height:100vh;overflow:hidden;font-family:Arial,sans-serif;color:white}
+body.bg-blackboard{background:#101010}
+body.bg-whiteboard{background:#f6f6f6;color:#111}
+body.bg-grid{background:#101010;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:36px 36px}
+body.bg-notebook{background:#fbfbf0;color:#111;background-image:linear-gradient(rgba(60,120,255,.22) 1px,transparent 1px);background-size:100% 32px}
+
+#main-canvas,#preview-canvas{position:absolute;inset:0;width:100vw;height:100vh;cursor:none}
+#main-canvas{z-index:1}
+#preview-canvas{z-index:2;pointer-events:none}
+
+#ui-container{position:absolute;inset:0;z-index:10;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
+.panel{background:rgba(24,24,24,.75);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:14px 18px}
+.header-panel{align-self:flex-start}
+.top-actions{pointer-events:auto;align-self:center;display:flex;gap:10px;flex-wrap:wrap}
+button,select{padding:9px 12px;border-radius:10px;border:1px solid #555;background:#222;color:white;font-weight:bold;cursor:pointer}
+.ai-panel{align-self:center;max-width:760px}
+.toolbar{align-self:center;display:flex;gap:30px;margin-bottom:16px}
+.toolbar div{display:flex;flex-direction:column;align-items:center;gap:8px}
+.toolbar span{font-size:12px;color:#aaa;text-transform:uppercase}
+#size-dot{width:10px;height:10px;border-radius:50%;background:white}
+#color-preview{width:26px;height:26px;border-radius:50%;background:#00ff88;border:2px solid white}
+#webcam{display:none}
+.mini-cam{position:absolute;top:18px;right:18px;width:240px;height:180px;border-radius:14px;border:1px solid #555;background:black;transform:scaleX(-1)}
+#cursor{position:absolute;top:-100px;left:-100px;width:20px;height:20px;border-radius:50%;background:#00ff88;pointer-events:none;z-index:50;transform:translate(-50%,-50%);box-shadow:0 0 18px #00ff88;display:none}
+.presentation #ui-container>*:not(.toolbar){display:none}
+.presentation .toolbar{opacity:.25}

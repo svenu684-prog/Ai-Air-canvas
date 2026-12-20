@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Air Canvas Whiteboard Pro</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-blackboard">
+  <div id="ui-container">
+    <div class="panel header-panel">
+      <h1>AI Air Canvas Pro</h1>
+      <div id="status-indicator">Initializing...</div>
+    </div>
+
+    <div class="panel top-actions">
+      <button id="btn-undo">Undo</button>
+      <button id="btn-redo">Redo</button>
+      <button id="btn-clear">Clear</button>
+      <button id="btn-save-png">Save PNG</button>
+      <button id="btn-save-pdf">Save PDF</button>
+      <button id="btn-voice">Voice Off</button>
+      <button id="btn-presentation">Presentation</button>
+      <select id="background-select">
+        <option value="blackboard">Blackboard</option>
+        <option value="whiteboard">Whiteboard</option>
+        <option value="grid">Grid</option>
+        <option value="notebook">Notebook</option>
+      </select>
+    </div>
+
+    <div class="panel ai-panel">
+      <b>AI Helper:</b>
+      <span id="ai-text">Ready. Try voice: “change color”, “clear board”, “save drawing”.</span>
+    </div>
+
+    <div class="panel toolbar">
+      <div><span>Mode</span><b id="mode-text">IDLE</b></div>
+      <div><span>Shape</span><b id="shape-text">Circle</b></div>
+      <div><span>Brush</span><div id="size-dot"></div></div>
+      <div><span>Color</span><div id="color-preview"></div></div>
+    </div>
+
+    <video id="webcam" autoplay playsinline></video>
+    <canvas id="camera-feed" class="mini-cam"></canvas>
+  </div>
+
+  <canvas id="main-canvas"></canvas>
+  <canvas id="preview-canvas"></canvas>
+  <div id="cursor"></div>
+
+  <script src="uiUtils.js"></script>
+  <script src="gestureUtils.js"></script>
+  <script src="shapeUtils.js"></script>
+  <script src="mediapipe.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
